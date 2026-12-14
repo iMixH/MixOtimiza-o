@@ -425,6 +425,7 @@ function Show-GamingMenu {
     Show-Item "2" "FPS Boost" "" $CorGaming
     Show-Item "3" "FPS Advisor" "" $CorGaming
     Show-Item "4" "Fortnite Config" "" $CorGaming
+    Show-Item "5" "Sessao de Jogo Segura" "" $CorGaming
     Show-Item "0" "Voltar" "" $CorGaming
     Write-Host ""
     $op = Read-Host "Escolha uma opcao"
@@ -434,6 +435,7 @@ function Show-GamingMenu {
         "2" { Invoke-Modulo "25-FPSBoost.ps1" "FPS Boost"; Show-GamingMenu }
         "3" { Invoke-Modulo "26-FPSAdvisor.ps1" "FPS Advisor"; Show-GamingMenu }
         "4" { Invoke-Modulo "27-FortniteConfig.ps1" "Fortnite Config"; Show-GamingMenu }
+        "5" { Invoke-Modulo "29-SafeGameSession.ps1" "Sessao de Jogo Segura"; Show-GamingMenu }
         "0" { return }
         default { Write-Host "Opcao invalida." -ForegroundColor $CorErro; Start-Sleep -Seconds 1; Show-GamingMenu }
     }
@@ -478,6 +480,8 @@ function Show-MainMenu {
     Show-Item "7" "Apps e Instaladores" "" $CorApps
     Show-Item "8" "Gaming / FPS" "" $CorGaming
     Show-Item "9" "Servicos Manuais" "" $CorServicos
+    Show-Item "10" "Monitor de Desempenho em Tempo Real" "" $CorDiagnostico
+    Show-Item "11" "Backup / Restauracao de Configuracoes" "" $CorSeguranca
     Write-Host ""
     Show-Item "R" "Criar Ponto de Restauracao" "(recomendado antes de otimizar)" $CorSeguranca
     Show-Item "0" "Sair" "" "White"
@@ -494,6 +498,8 @@ function Show-MainMenu {
         "7" { Show-AppsMenu; Show-MainMenu }
         "8" { Show-GamingMenu; Show-MainMenu }
         "9" { Show-ServicosMenu; Show-MainMenu }
+        "10" { Invoke-Modulo "28-LiveMonitor.ps1" "Monitor de Desempenho"; Show-MainMenu }
+        "11" { Invoke-Modulo "30-BackupConfiguracoes.ps1" "Backup / Restauracao"; Show-MainMenu }
         "R" { New-MixRestorePoint; Show-MainMenu }
         "r" { New-MixRestorePoint; Show-MainMenu }
         "0" {
